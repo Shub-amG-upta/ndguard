@@ -1,0 +1,33 @@
+From 6da564e1713dd4c540c1864624aa9005ec1db6f3 Mon Sep 17 00:00:00 2001
+From: ndguard fix kit <ndguard@local>
+Date: Wed, 25 Nov 2026 03:56:26 +0530
+Subject: [PATCH] ndguard fix kit: ND_HMX_NHVX=<k> caps the HVX threads of the
+ HMX matmuls only (k = 1 is the fix); prints the 'nd hmxcap' line. Unset =
+ stock b11371
+
+---
+ ggml/src/ggml-hexagon/ggml-hexagon.cpp | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/ggml/src/ggml-hexagon/ggml-hexagon.cpp b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+index 454594472..70625aabc 100644
+--- a/ggml/src/ggml-hexagon/ggml-hexagon.cpp
++++ b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+@@ -5168,7 +5168,13 @@ static bool ggml_hexagon_precompute_hmx_mm_params(
+ ) {
+     const int aligned_tile_size = htp_mm_get_weight_aligned_tile_size(wtype);
+     const bool pipeline = is_matmul_id ? false : htp_mm_hmx_pipeline(ne11);
+-    const int n_threads = (int)sess->n_threads;
++    // ndguard fix kit: ND_HMX_NHVX=<k> caps the HVX threads of the HMX matrix multiplies only (the prompt pass) at k;
++    // every other op keeps the session's thread count. Unset or 0 = stock behaviour. k = 1 is the fix for the run-to-run
++    // race measured in "Same Prompt, Different Answer" (from patch nd #67, M9-S83). The line below is parsed by ndguard.
++    static const int nd_hmx_cap = [] { const char * e = getenv("ND_HMX_NHVX"); return e ? atoi(e) : 0; }();
++    const int n_threads = (nd_hmx_cap > 0) ? (std::min)((int) sess->n_threads, nd_hmx_cap) : (int) sess->n_threads;
++    static bool nd_hmx_logged = false;
++    if (!nd_hmx_logged) { nd_hmx_logged = true; fprintf(stderr, "nd hmxcap: HMX matmuls use %d HVX threads (session %d, ND_HMX_NHVX=%d, ND_HMX_MATCH=(all))\n", n_threads, (int) sess->n_threads, nd_hmx_cap); }
+     const int ne10 = src1->ne[0];
+ 
+     const bool is_batched_val = is_matmul_id ? false : is_batched;
+-- 
+2.54.0 (Apple Git-157)
+

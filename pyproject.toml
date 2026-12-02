@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ndguard"
+version = "0.1.0.dev0"
+description = "Detect run-to-run nondeterminism of an LLM server on a phone NPU and switch on the fix (llama.cpp Hexagon backend); standard library only"
+readme = "README.md"
+requires-python = ">=3.9"
+# license: NOT SET. The authors choose it before any release . Do not publish without it.
+dependencies = []
+
+[project.scripts]
+ndguard = "ndguard.cli:main"
+
+[tool.setuptools]
+packages = ["ndguard"]
+
+[tool.setuptools.package-data]
+ndguard = ["data/*.json"]
