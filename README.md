@@ -174,7 +174,7 @@ We traced the llama.cpp case to a data race at two hand-offs inside the Hexagon 
 
 | | what it does | answers | cost (time per call) |
 |---|---|---|---|
-| **Fix A** (this repo's fix kit) | runs only the HMX matrix multiplies on one HVX thread (`ND_HMX_NHVX=1`) | **the default's own race-free answer, bit for bit** | 1.06–1.10× on short prompts, about 2 % over 300-call sessions, up to about 20 % on cool 2,500-token prompts |
+| **Fix A** (this repo's fix kit) | runs only the HMX matrix multiplies on one HVX thread (`ND_HMX_NHVX=1`) | **the default's own race-free answer, bit for bit** | 1.06–1.10× on short prompts, about 2 % over 300-call sessions on the 8 Elite, up to about 20 % on cool 2,500-token prompts |
 | **Fix B** (no rebuild) | sets the stock thread option to the fewest safe HVX threads (1 on the 8 Gen 3, 3 on the 8 Elite) | repeatable, but a different fixed answer, like choosing another weight format | 1.07–1.12× on the 8 Elite, 1.6–2.1× on the 8 Gen 3 |
 
 Fix A held under every condition that made the default worse: background CPU load, all sampling settings tested, prompts up to
@@ -228,7 +228,8 @@ so wherever the default works, accuracy stays about the same and becomes repeata
   a right and a wrong answer that both read well. With the fix you get one answer per question, so a benchmark score or an
   A/B comparison means something.
 - **Agents:** the replayed runs take the same path (0 of 3,560 steps and 0 of 40 ALFWorld games changed with Fix A), so a
-  failure you see once can be reproduced and fixed.
+  failure you see once can be reproduced and fixed. (Our ALFWorld agent was weak and solved no game either way, so that test
+  shows changed paths, not changed success.)
 
 In short: attach NDGuard and the accuracy you measure is the accuracy you get, every time.
 

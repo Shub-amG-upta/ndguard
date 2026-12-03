@@ -130,8 +130,8 @@ python docs/figures/make_figures.py   # if you touched figures; then look at the
 
 Fix A itself (paper §6.1): 0 changed calls under background CPU load, all sampling settings tested, prompts up to 2,500 tokens,
 8- and 16-bit weights, community Q4_0 / Q4_K_M files, and hot back-to-back runs (0 of 596 in every arm, against 427 to 571 at
-the default); 0 of 3,560 monitoring-agent steps and 0 of 40 ALFWorld games changed. Cost 1.06–1.10× per call on short prompts,
-up to about 20 % on cool 2,500-token prompts.
+the default); 0 of 3,560 monitoring-agent steps and 0 of 40 ALFWorld games changed (a weak ALFWorld agent: it solved no game either way). Cost 1.06–1.10× per call on short prompts,
+about 2 % over 300-call sessions on the 8 Elite, up to about 20 % on cool 2,500-token prompts.
 
 ## 8. Known facts an agent should not "fix" away
 
