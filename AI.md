@@ -87,7 +87,8 @@ python -m ndguard --help
 | llama.cpp + fix kit | 8 Gen 3 (Hexagon v75) | three canaries switch by the 2nd check; one canary by the 2nd or 3rd; no prompt varied after any switch; no false alarm on a fixed server |
 | llama.cpp + fix kit | 8 Elite (v79) | one and three canaries switch by the 2nd check; no prompt varied after any switch; no false alarm |
 | LiteRT (closed), remedy: stop the second NPU process | 8 Gen 3 | switched in every run, no prompt varied after, no false alarm in 30 checks; late (2nd to 8th check) because only ~8 % of calls change there |
-| Genie (closed), remedy: one call at a time; P8 trigger mode | 8 Elite | registered run in progress |
+| Genie (closed), remedy: one call at a time | 8 Elite | canary: switched at the 1st check in both runs, 1 prompt varied after (the one-process rate), no false alarm in 30 checks |
+| Genie, P8 trigger mode (no canary) | 8 Elite | switched at the 2nd check in both runs (it can act only after sharing happened); 1 and 2 prompts varied after: registered reading *partial*; no false alarm in 10 checks |
 
 Known facts an agent should not "fix" away:
 - The fix (Fix A) returns the default's own answer. Using fewer HVX threads overall (Fix B) also removes the variation, but gives a
