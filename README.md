@@ -223,7 +223,8 @@ so wherever the default works, accuracy stays about the same and becomes repeata
 
 - **Snapdragon 8 Elite:** the default sometimes collapses into bursts of `@` tokens. In one registered run the two default passes
   scored 0.44 and 0.68 on GSM8K, and the two Fix A passes 0.70 and 0.70, with no broken reply. The default spent 1.43× the
-  time per correct answer, because broken replies waste whole calls.
+  time per correct answer, because broken replies waste whole calls. The default's replies that did not break scored
+  0.72 (352 of 486), the same as Fix A: the gain comes from removing broken replies, not from better answers.
 - **Snapdragon 8 Gen 3:** no broken replies, but identical passes scored between 0.64 and 0.67, and the same question received
   a right and a wrong answer that both read well. With the fix you get one answer per question, so a benchmark score or an
   A/B comparison means something.
