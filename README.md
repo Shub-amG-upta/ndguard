@@ -229,8 +229,8 @@ so wherever the default works, accuracy stays about the same and becomes repeata
   a right and a wrong answer that both read well. With the fix you get one answer per question, so a benchmark score or an
   A/B comparison means something.
 - **Agents:** the replayed runs take the same path (0 of 3,560 steps and 0 of 40 ALFWorld games changed with Fix A), so a
-  failure you see once can be reproduced and fixed. (The 3B model was too weak to play ALFWorld and solved no game either way, so that test
-  shows changed paths, not changed success.)
+  failure you see once can be reproduced and fixed. With the fix each ALFWorld game takes one repeatable path; whether that path succeeds
+  depends on the model. (Our 3B model was too weak to play ALFWorld and solved no game in either setting.)
 
 In short: attach NDGuard and the accuracy you measure is the accuracy you get, every time.
 
