@@ -102,5 +102,5 @@ Known facts an agent should not "fix" away:
 ## 6. Not covered
 
 Other vendors' NPUs (Apple, Intel, AMD, MediaTek repeated in our tests and need no guard), llama.cpp builds other than b11371 for
-the fix kit, models or chips that were not tested. **No license is set; the repository is private.** Do not publish or add a
-license without the authors.
+the fix kit, models or chips that were not tested. **License: MIT** (`LICENSE`); the fix-kit patch applies to llama.cpp, which is also MIT. The repository is private
+until the paper is submitted; do not change the license or publish without the authors.

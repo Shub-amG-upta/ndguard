@@ -48,4 +48,4 @@ P8's NPU-process scan uses one `find` over `/proc/*/fd` (about 0.07 s); the firs
 4 s Genie call. A registered probe caught this before any counted call.
 
 ## Packaging and release status
-`pyproject.toml` is in place (`pip install .` gives the `ndguard` command). **No license is set and nothing is published**: this repository is private until the authors choose a license and decide on release. The fix itself is a patch on llama.cpp b11371 (commit 99b95488c) (`fixkit/`: `0001-ndguard-fix-kit.patch`, `BUILD.md`, `MANIFEST.sha256`); the guard cannot switch anything on a build without it.
+`pyproject.toml` is in place (`pip install .` gives the `ndguard` command). **License: MIT** (see `LICENSE`). The repository is private for now and will be made public after the paper is submitted. The fix itself is a patch on llama.cpp b11371 (commit 99b95488c) (`fixkit/`: `0001-ndguard-fix-kit.patch`, `BUILD.md`, `MANIFEST.sha256`); the guard cannot switch anything on a build without it.
