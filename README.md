@@ -1,5 +1,8 @@
 # NDGuard
 
+[![GitHub stars](https://img.shields.io/github/stars/Shub-amG-upta/ndguard?style=social)](https://github.com/Shub-amG-upta/ndguard/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Same prompt, same model, temperature 0, different answer. NDGuard finds it, fixes it, and keeps your on-device agent repeatable.**
 
 On Qualcomm Hexagon phone NPUs, LLM inference with greedy decoding does not always give the same answer twice. No error is
@@ -15,6 +18,8 @@ when answers start to change, and switches on a remedy before your agent sees th
 
 > Ten identical GSM8K passes on a Snapdragon 8 Elite (Llama 3.2 3B, 4-bit, greedy) scored anywhere from 13 % to 63 %. With a fix,
 > every pass scored the same. Every number on this page is a measured result from a registered run (see [Where the numbers come from](#where-the-numbers-come-from)).
+
+⭐ **If NDGuard helps you, please star this repo.** It helps other on-device developers find it. Using it in research? See [Citation](#citation-and-license).
 
 ---
 
@@ -317,7 +322,26 @@ are in the comments of [`docs/figures/make_figures.py`](docs/figures/make_figure
 
 ## Citation and license
 
+If you use NDGuard, the fix kit or the stress protocol in your research, please cite our paper
+(GitHub's **"Cite this repository"** button on the right gives the same entry):
+
 > Shubham Gupta, Gagan Adithya Reddy, Aarav Muni, Pranav Gangwal, Aryama V Murthy, Priyesh Shukla.
-> *The Anatomy of LLM Inference Nondeterminism on Edge NPUs.* Under submission to ACM MobiSys 2027.
+> *NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs.* 2026.
+
+```bibtex
+@misc{gupta2026ndguard,
+  title         = {{NDGuard}: Detecting and Fixing {LLM} Inference Nondeterminism on Edge {NPUs}},
+  author        = {Gupta, Shubham and Reddy, Gagan Adithya and Muni, Aarav and Gangwal, Pranav and Murthy, Aryama V and Shukla, Priyesh},
+  year          = {2026},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  url           = {https://arxiv.org/abs/XXXX.XXXXX}
+}
+```
+
+Using NDGuard in a project, product or paper? We would love to hear about it: please
+[open an issue](https://github.com/Shub-amG-upta/ndguard/issues/new?title=Using%20NDGuard%20in%3A%20&labels=users)
+with a line about what you use it for, and ⭐ [star the repo](https://github.com/Shub-amG-upta/ndguard) so others can find it.
 
 MIT License (see [`LICENSE`](LICENSE)); the fix-kit patch applies to llama.cpp, which is also MIT.

@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use NDGuard in your research, please cite the paper below (preferred-citation)."
+title: "NDGuard"
+abstract: "Detect run-to-run nondeterminism of an LLM server on a phone NPU and switch on a fix."
+type: software
+license: MIT
+version: 0.1.0
+repository-code: "https://github.com/Shub-amG-upta/ndguard"
+authors:
+  - given-names: Shubham
+    family-names: Gupta
+    affiliation: "International Institute of Information Technology, Hyderabad"
+  - given-names: Gagan Adithya
+    family-names: Reddy
+    affiliation: "International Institute of Information Technology, Hyderabad"
+  - given-names: Aarav
+    family-names: Muni
+    affiliation: "International Institute of Information Technology, Hyderabad"
+  - given-names: Pranav
+    family-names: Gangwal
+    affiliation: "International Institute of Information Technology, Hyderabad"
+  - given-names: Aryama V
+    family-names: Murthy
+    affiliation: "International Institute of Information Technology, Hyderabad"
+  - given-names: Priyesh
+    family-names: Shukla
+    affiliation: "International Institute of Information Technology, Hyderabad"
+keywords:
+  - LLM inference
+  - nondeterminism
+  - edge NPU
+  - Qualcomm Hexagon
+  - llama.cpp
+preferred-citation:
+  type: article
+  title: "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs"
+  year: 2026
+  # TODO after arXiv: uncomment and fill in the arXiv ID
+  # journal: "arXiv preprint arXiv:XXXX.XXXXX"
+  # identifiers:
+  #   - type: doi
+  #     value: "10.48550/arXiv.XXXX.XXXXX"
+  #   - type: url
+  #     value: "https://arxiv.org/abs/XXXX.XXXXX"
+  authors:
+    - given-names: Shubham
+      family-names: Gupta
+    - given-names: Gagan Adithya
+      family-names: Reddy
+    - given-names: Aarav
+      family-names: Muni
+    - given-names: Pranav
+      family-names: Gangwal
+    - given-names: Aryama V
+      family-names: Murthy
+    - given-names: Priyesh
+      family-names: Shukla
