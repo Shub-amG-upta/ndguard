@@ -335,7 +335,7 @@ If you use NDGuard, the fix kit or the stress protocol in your research, please 
   year          = {2026},
   eprint        = {XXXX.XXXXX},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.DC},
+  primaryClass  = {cs.AR},
   url           = {https://arxiv.org/abs/XXXX.XXXXX}
 }
 ```
