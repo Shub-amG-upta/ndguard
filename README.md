@@ -35,6 +35,7 @@ when answers start to change, and switches on a remedy before your agent sees th
 - [Test your own device](#test-your-own-device)
 - [Repository layout](#repository-layout)
 - [Limits](#limits)
+- [Where the numbers come from](#where-the-numbers-come-from)
 - [Citation and license](#citation-and-license)
 
 ---
@@ -301,7 +302,7 @@ tests/         78 tests with a fake server and fake device output (no phone need
 AI.md          a guide for AI coding agents working on this repository
 ```
 
-Run the tests with `python -m pytest tests` (73 pass; 5 compare with stored research runs and are skipped without them).
+Run the tests with `pip install pytest && python -m pytest tests` (pytest is needed only for the tests; 73 pass; 5 compare with stored research runs and are skipped without them).
 
 ---
 
